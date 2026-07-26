@@ -1,0 +1,765 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BioGuard Field Report</title>
+    <meta
+      name="description"
+      content="Submit a livestock disease report to the BioGuard bio-security network."
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="field-bg" aria-hidden="true">
+      <div class="blob blob--1"></div>
+      <div class="blob blob--2"></div>
+      <div class="blob blob--3"></div>
+    </div>
+
+    <main class="page">
+      <header class="masthead">
+        <div class="masthead__mark">
+          <svg
+            width="34"
+            height="34"
+            viewBox="0 0 34 34"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M17 3 L29 9 V17 C29 24.5 24 29.5 17 31 C10 29.5 5 24.5 5 17 V9 Z"
+              stroke="url(#markGrad)"
+              stroke-width="2"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M11.5 17.5 L15 21 L22.5 12.5"
+              stroke="url(#markGrad)"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <defs>
+              <linearGradient
+                id="markGrad"
+                x1="5"
+                y1="3"
+                x2="29"
+                y2="31"
+                gradientUnits="userSpaceOnUse"
+              >
+                <stop offset="0" stop-color="#14958C" />
+                <stop offset="1" stop-color="#3E63C9" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="masthead__text">
+          <p class="eyebrow">BioGuard Bio-Security Network</p>
+          <h1>Field Disease Report</h1>
+        </div>
+      </header>
+
+      <p class="masthead__sub">
+        Log clinical signs from the field. Every report is reviewed against WOAH
+        disease definitions the moment it lands.
+      </p>
+
+      <!-- Progress trail -->
+      <nav class="trail" aria-label="Form progress">
+        <div class="trail__track" aria-hidden="true"></div>
+        <div
+          class="trail__progress"
+          id="trailProgress"
+          aria-hidden="true"
+        ></div>
+        <ol class="trail__list" id="trailList">
+          <li class="trail__item is-current" data-step="1">
+            <button
+              type="button"
+              class="trail__node"
+              data-goto="1"
+              aria-current="step"
+            >
+              <svg class="icon icon--default" viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M12 12a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                />
+                <path
+                  d="M5 20c1-3.5 4-5.5 7-5.5s6 2 7 5.5"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                />
+              </svg>
+              <svg class="icon icon--check" viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M6 12.5l4 4 8-9"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+            <span class="trail__label">Vet</span>
+          </li>
+          <li class="trail__item" data-step="2">
+            <button type="button" class="trail__node" data-goto="2">
+              <svg class="icon icon--default" viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M4 20V10.5L12 4l8 6.5V20"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M9 20v-6h6v6"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <svg class="icon icon--check" viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M6 12.5l4 4 8-9"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+            <span class="trail__label">Farm</span>
+          </li>
+          <li class="trail__item" data-step="3">
+            <button type="button" class="trail__node" data-goto="3">
+              <svg class="icon icon--default" viewBox="0 0 24 24" fill="none">
+                <rect
+                  x="4"
+                  y="5"
+                  width="16"
+                  height="15"
+                  rx="2"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                />
+                <path
+                  d="M4 9.5h16M8 3v3.5M16 3v3.5"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                />
+                <circle cx="12" cy="14.5" r="1.6" fill="currentColor" />
+              </svg>
+              <svg class="icon icon--check" viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M6 12.5l4 4 8-9"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+            <span class="trail__label">Event</span>
+          </li>
+          <li class="trail__item" data-step="4">
+            <button type="button" class="trail__node" data-goto="4">
+              <svg class="icon icon--default" viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M4 12h3l1.5-4 3 8L13 10l1.5 2H20"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <svg class="icon icon--check" viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M6 12.5l4 4 8-9"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+            <span class="trail__label">Signs</span>
+          </li>
+          <li class="trail__item" data-step="5">
+            <button type="button" class="trail__node" data-goto="5">
+              <svg class="icon icon--default" viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3Z"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <svg class="icon icon--check" viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M6 12.5l4 4 8-9"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+            <span class="trail__label">Review</span>
+          </li>
+        </ol>
+      </nav>
+
+      <form class="card" id="reportForm" novalidate>
+        <!-- STEP 1 — Reporting Vet -->
+        <section class="step is-active" data-step="1" aria-labelledby="step1h">
+          <h2 id="step1h" tabindex="-1">Who's filing this report?</h2>
+          <p class="step__hint">
+            Your details, so the network knows where the report came from.
+          </p>
+
+          <div class="field">
+            <label for="vetName">Full name</label>
+            <div class="input-wrap">
+              <svg class="field-icon" viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M12 12a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                />
+                <path
+                  d="M5 20c1-3.5 4-5.5 7-5.5s6 2 7 5.5"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                />
+              </svg>
+              <input
+                type="text"
+                id="vetName"
+                name="vetName"
+                placeholder="Dr. Ada Okafor"
+                autocomplete="name"
+                required
+              />
+            </div>
+            <span class="error" id="err-vetName"></span>
+          </div>
+
+          <div class="field">
+            <label for="vetLicense">Veterinary license ID</label>
+            <div class="input-wrap">
+              <svg class="field-icon" viewBox="0 0 24 24" fill="none">
+                <rect
+                  x="4"
+                  y="5"
+                  width="16"
+                  height="14"
+                  rx="2"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                />
+                <path
+                  d="M8 10h8M8 13.5h5"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                />
+              </svg>
+              <input
+                type="text"
+                id="vetLicense"
+                name="vetLicense"
+                placeholder="VET-2291-NG"
+                required
+              />
+            </div>
+            <span class="error" id="err-vetLicense"></span>
+          </div>
+
+          <div class="field">
+            <label for="vetContact">Contact email</label>
+            <div class="input-wrap">
+              <svg class="field-icon" viewBox="0 0 24 24" fill="none">
+                <rect
+                  x="3.5"
+                  y="5.5"
+                  width="17"
+                  height="13"
+                  rx="2"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                />
+                <path
+                  d="M4 7l8 6 8-6"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <input
+                type="email"
+                id="vetContact"
+                name="vetContact"
+                placeholder="ada.okafor@example.com"
+                autocomplete="email"
+                required
+              />
+            </div>
+            <span class="error" id="err-vetContact"></span>
+          </div>
+        </section>
+
+        <!-- STEP 2 — Farm -->
+        <section class="step" data-step="2" aria-labelledby="step2h">
+          <h2 id="step2h" tabindex="-1">Where is this happening?</h2>
+          <p class="step__hint">
+            Farm location details for the regional response team.
+          </p>
+
+          <div class="field">
+            <label for="farmName">Farm name</label>
+            <div class="input-wrap">
+              <svg class="field-icon" viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M4 20V10.5L12 4l8 6.5V20"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M9 20v-6h6v6"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <input
+                type="text"
+                id="farmName"
+                name="farmName"
+                placeholder="Steves Farm"
+                required
+              />
+            </div>
+            <span class="error" id="err-farmName"></span>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="region">Region</label>
+              <div class="input-wrap">
+                <svg class="field-icon" viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linejoin="round"
+                  />
+                  <circle
+                    cx="12"
+                    cy="9.5"
+                    r="2.2"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                  />
+                </svg>
+                <input
+                  type="text"
+                  id="region"
+                  name="region"
+                  placeholder="East"
+                  required
+                />
+              </div>
+              <span class="error" id="err-region"></span>
+            </div>
+            <div class="field">
+              <label for="stateProvince">State / province</label>
+              <div class="input-wrap">
+                <svg class="field-icon" viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linejoin="round"
+                  />
+                  <circle
+                    cx="12"
+                    cy="9.5"
+                    r="2.2"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                  />
+                </svg>
+                <input
+                  type="text"
+                  id="stateProvince"
+                  name="stateProvince"
+                  placeholder="Rivers"
+                  required
+                />
+              </div>
+              <span class="error" id="err-stateProvince"></span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="gps"
+              >GPS coordinates <span class="optional">(optional)</span></label
+            >
+            <div class="input-wrap">
+              <svg class="field-icon" viewBox="0 0 24 24" fill="none">
+                <circle
+                  cx="12"
+                  cy="12"
+                  r="8"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                />
+                <path
+                  d="M12 4v2.2M12 17.8V20M4 12h2.2M17.8 12H20"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                />
+              </svg>
+              <input
+                type="text"
+                id="gps"
+                name="gps"
+                placeholder="4.8156, 7.0498"
+                class="mono"
+              />
+            </div>
+            <span class="error" id="err-gps"></span>
+          </div>
+        </section>
+
+        <!-- STEP 3 — Event -->
+        <section class="step" data-step="3" aria-labelledby="step3h">
+          <h2 id="step3h" tabindex="-1">What's the scale of it?</h2>
+          <p class="step__hint">Species, headcount, and when it started.</p>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="dateObserved">Date first observed</label>
+              <div class="input-wrap">
+                <svg class="field-icon" viewBox="0 0 24 24" fill="none">
+                  <rect
+                    x="4"
+                    y="5"
+                    width="16"
+                    height="15"
+                    rx="2"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                  />
+                  <path
+                    d="M4 9.5h16M8 3v3.5M16 3v3.5"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                  />
+                </svg>
+                <input
+                  type="date"
+                  id="dateObserved"
+                  name="dateObserved"
+                  required
+                />
+              </div>
+              <span class="error" id="err-dateObserved"></span>
+            </div>
+            <div class="field">
+              <label for="species">Species affected</label>
+              <div class="input-wrap select-wrap">
+                <svg class="field-icon" viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M12 12a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                  />
+                  <path
+                    d="M5 20c1-3.5 4-5.5 7-5.5s6 2 7 5.5"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                  />
+                </svg>
+                <select id="species" name="species" required>
+                  <option value="" disabled selected>Choose one</option>
+                  <option>Cattle</option>
+                  <option>Goat</option>
+                  <option>Sheep</option>
+                  <option>Pig</option>
+                  <option>Chicken</option>
+                  <option>Turkey</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <span class="error" id="err-species"></span>
+            </div>
+          </div>
+
+          <div class="field" id="breedWrap">
+            <label for="breed"
+              >Breed <span class="optional">(optional)</span></label
+            >
+            <div class="input-wrap">
+              <input
+                type="text"
+                id="breed"
+                name="breed"
+                placeholder="White Fulani"
+              />
+            </div>
+          </div>
+
+          <div class="field-row field-row--3">
+            <div class="field">
+              <label for="totalAnimals">Total on farm</label>
+              <input
+                type="number"
+                id="totalAnimals"
+                name="totalAnimals"
+                min="1"
+                inputmode="numeric"
+                required
+              />
+              <span class="error" id="err-totalAnimals"></span>
+            </div>
+            <div class="field">
+              <label for="symptomatic">Showing signs</label>
+              <input
+                type="number"
+                id="symptomatic"
+                name="symptomatic"
+                min="0"
+                inputmode="numeric"
+                required
+              />
+              <span class="error" id="err-symptomatic"></span>
+            </div>
+            <div class="field">
+              <label for="deceased">Deceased</label>
+              <input
+                type="number"
+                id="deceased"
+                name="deceased"
+                min="0"
+                inputmode="numeric"
+                required
+              />
+              <span class="error" id="err-deceased"></span>
+            </div>
+          </div>
+        </section>
+
+        <!-- STEP 4 — Clinical signs -->
+        <section class="step" data-step="4" aria-labelledby="step4h">
+          <h2 id="step4h" tabindex="-1">What are you seeing?</h2>
+          <p class="step__hint">
+            Select every clinical sign that applies — this is what the AI agent
+            reasons over.
+          </p>
+
+          <div class="field">
+            <label>Clinical signs</label>
+            <div class="chips" id="signChips">
+              <!-- populated by JS -->
+            </div>
+            <div class="chip-add">
+              <input
+                type="text"
+                id="signCustom"
+                placeholder="Add another sign and press Enter"
+              />
+              <span class="error" id="err-signChips"></span>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="suspectedDisease"
+                >Your suspicion <span class="optional">(optional)</span></label
+              >
+              <input
+                type="text"
+                id="suspectedDisease"
+                name="suspectedDisease"
+                placeholder="e.g. Foot-and-Mouth Disease"
+              />
+            </div>
+            <div class="field">
+              <label for="labStatus">Lab test status</label>
+              <div class="input-wrap select-wrap">
+                <select id="labStatus" name="labStatus" required>
+                  <option value="" disabled selected>Choose one</option>
+                  <option>Not yet tested</option>
+                  <option>Samples collected, results pending</option>
+                  <option>Confirmed positive</option>
+                  <option>Confirmed negative</option>
+                  <option>Not required</option>
+                </select>
+              </div>
+              <span class="error" id="err-labStatus"></span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label
+              >Control measures taken
+              <span class="optional">(optional)</span></label
+            >
+            <div class="chips" id="measureChips"></div>
+            <div class="chip-add">
+              <input
+                type="text"
+                id="measureCustom"
+                placeholder="Add another measure and press Enter"
+              />
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="suspectedSource"
+                >Suspected source
+                <span class="optional">(optional)</span></label
+              >
+              <input
+                type="text"
+                id="suspectedSource"
+                name="suspectedSource"
+                placeholder="e.g. Newly introduced animals"
+              />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="notes"
+              >Additional notes <span class="optional">(optional)</span></label
+            >
+            <textarea
+              id="notes"
+              name="notes"
+              rows="3"
+              maxlength="500"
+              placeholder="Anything else worth flagging..."
+            ></textarea>
+          </div>
+        </section>
+
+        <!-- STEP 5 — Review -->
+        <section class="step" data-step="5" aria-labelledby="step5h">
+          <h2 id="step5h" tabindex="-1">Check it over</h2>
+          <p class="step__hint">
+            Confirm before this goes to the outbreak engine.
+          </p>
+
+          <div class="review" id="reviewBlock"></div>
+
+          <div class="submit-banner" id="submitBanner" role="alert"></div>
+        </section>
+
+        <div class="card__nav">
+          <button type="button" class="btn btn--ghost" id="backBtn">
+            Back
+          </button>
+          <button type="button" class="btn btn--primary" id="nextBtn">
+            Continue
+          </button>
+          <button
+            type="submit"
+            class="btn btn--primary is-hidden"
+            id="submitBtn"
+          >
+            <span class="btn__label">Submit report</span>
+            <span class="btn__spinner" aria-hidden="true"></span>
+          </button>
+        </div>
+      </form>
+
+      <p class="footnote">
+        Reports are transmitted directly to the BioGuard n8n intake webhook.
+        Nothing is stored in this browser.
+      </p>
+    </main>
+
+    <!-- Success stamp overlay -->
+    <div class="stamp-overlay" id="stampOverlay" aria-hidden="true">
+      <div class="stamp-card">
+        <div class="stamp">
+          <svg viewBox="0 0 140 140" class="stamp__ring">
+            <circle
+              cx="70"
+              cy="70"
+              r="62"
+              fill="none"
+              stroke="url(#stampGrad)"
+              stroke-width="3"
+            />
+            <defs>
+              <linearGradient
+                id="stampGrad"
+                x1="0"
+                y1="0"
+                x2="140"
+                y2="140"
+                gradientUnits="userSpaceOnUse"
+              >
+                <stop offset="0" stop-color="#14958C" />
+                <stop offset="1" stop-color="#3E63C9" />
+              </linearGradient>
+            </defs>
+          </svg>
+          <svg viewBox="0 0 24 24" class="stamp__check" fill="none">
+            <path
+              d="M5 12.5l5 5 9-11"
+              stroke="url(#stampGrad2)"
+              stroke-width="2.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <defs>
+              <linearGradient
+                id="stampGrad2"
+                x1="5"
+                y1="5"
+                x2="19"
+                y2="19"
+                gradientUnits="userSpaceOnUse"
+              >
+                <stop offset="0" stop-color="#14958C" />
+                <stop offset="1" stop-color="#3E63C9" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <h2>Report logged</h2>
+        <p id="stampReportId" class="mono"></p>
+        <p class="stamp__meta" id="stampTimestamp"></p>
+        <button type="button" class="btn btn--primary" id="stampCloseBtn">
+          File another report
+        </button>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
