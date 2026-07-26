@@ -1,4 +1,4 @@
-const WEBHOOK_URL = "https://your-instance.app.n8n.cloud/webhook/vet-report";
+const WEBHOOK_URL = "https://rufors.app.n8n.cloud/webhook-test/vet-report";
 
 const TOTAL_STEPS = 5;
 let currentStep = 1;
